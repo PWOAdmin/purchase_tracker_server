@@ -1,0 +1,17 @@
+with "aws";
+with "gnatcoll_postgres.gpr";
+
+project PTracker is
+
+   for Source_Dirs use ("src/**");
+   for Object_Dir use "obj";
+   for Exec_Dir use ".";
+
+   package Builder is
+      for Executable ("ptracker-main.adb") use "ptracksrv";
+   end Builder;
+
+   for Main use ("ptracker-main.adb");
+
+end PTracker;
+
